@@ -1,0 +1,19 @@
+name: Drive times
+on:
+  push:
+    paths: ['tools/points.json','tools/homes.json','tools/drive_times.py','.github/workflows/drive-times.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/drive_times.py
+      - run: |
+          git config user.name "drive-times-bot"
+          git config user.email "drive-times-bot@users.noreply.github.com"
+          git add drive_times.json
+          git commit -m "Update drive_times.json" || echo "no change"
+          git push
